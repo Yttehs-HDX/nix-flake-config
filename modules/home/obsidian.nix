@@ -1,18 +1,11 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 
-let
-  system = pkgs.stdenv.hostPlatform.system;
-  unstable = import inputs.nixpkgs-unstable {
-    inherit system;
-    config.allowUnfree = true;
-  };
-in
 {
   home.packages = [
-    (unstable.symlinkJoin {
+    (pkgs.symlinkJoin {
       name = "obsidian";
-      paths = [ unstable.obsidian ];
-      nativeBuildInputs = [ unstable.makeWrapper ];
+      paths = [ pkgs.obsidian ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
       postBuild = ''
         wrapProgram $out/bin/obsidian \
           --add-flags "--password-store=gnome-libsecret"
